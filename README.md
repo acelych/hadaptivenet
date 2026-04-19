@@ -35,9 +35,9 @@ Welcome to the official PyTorch implementation for our ICLR 2026 paper **"Expres
 This repository hosts the **Adaptive Cross-Hadamard (ACH)** algorithm—a highly efficient feature expansion module designed to substitute traditional expensive operations (like $1 \times 1$ point-wise convolutions) without sacrificing representational capacity. 
 
 ### ✨ Core Highlights
-* 🚀 **Extreme Efficiency**: Achieves superior expressive power with minimal parameter and FLOP overhead ($O(N)$ vs $O(N^2)$).
+* 🚀 **Expressive yet Efficient**: Achieves superior expressive power with minimal parameter and FLOP overhead ($O(N)$ vs $O(N^2)$).
+* 🧬 **Dynamic Nonlinearity**: Employs mathematically rigorous dynamic activation functions (e.g., Dynamic Softsign), bounding multiplicative variance while adapting to complex spatial and channel features.
 * ⚡ **CUDA Acceleration**: We provide highly-optimized custom C++/CUDA operators (`cross_hada.cu`, `dysoft.cu`) that bypass PyTorch's native memory bottlenecks, drastically reducing VRAM usage and accelerating both training and inference.
-* 🧩 **Plug-and-Play**: Seamlessly integrates into any existing architecture, supporting both **Vision (BCHW)** and **Sequence/Transformer (BNC)** data formats.
 
 ---
 
