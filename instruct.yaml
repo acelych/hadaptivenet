@@ -1,0 +1,31 @@
+# ==============================================================================
+# 1. Basics & Resource Binding
+# ==============================================================================
+# In this standalone example, we run the Hadaptive-Net-S model 
+# on the CIFAR-100 dataset.
+model_yaml_path: conductor/utils/resources/model_example/hadaptivenet_s.yaml
+data_yaml_path: conductor/utils/resources/dataset_example/cifar100.yaml
+
+command: train  # Core command to execute
+task: classify  # Task type for the trainer
+
+# ==============================================================================
+# 2. Training Details & Hyperparameters
+# ==============================================================================
+epochs: 50              # Shortened for quick testing
+batch_size: 128
+device: cuda
+world: '[0]'            # Change to '[0, 1]' etc. for multi-GPU Distributed Data Parallel (DDP)
+criterion: CrossEntropyLoss
+optimizer: AdamW
+scheduler: CosineAnnealingLR
+learn_rate: 0.003
+momentum: 0.9
+decay: 1e-4
+best_metrics: top1_acc
+
+# ==============================================================================
+# 3. Logging & Checkpoint Details
+# ==============================================================================
+output_dir: ./outputs   # Where experimental artifacts (weights, logs, plots) are saved
+ckpt: null              # Path to a .pt file if resuming from a checkpoint
